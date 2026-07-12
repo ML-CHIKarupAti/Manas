@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MANAS — Cosmic Signal Console</title>
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <div id="ui">
+    <header id="masthead">
+      <h1>MANAS</h1>
+      <span>UNIVERSAL SIMULATION ENGINE</span>
+    </header>
+    <section id="telemetry" class="panel">
+      <div class="panel-title">TELEMETRY</div>
+      <div id="telemetry-body"><div class="dim">No module loaded.<br/>Type <b>load pulsar</b> in the console.</div></div>
+      <div id="provenance"></div>
+    </section>
+    <section id="terminal" class="panel">
+      <div class="panel-title">CONSOLE</div>
+      <div id="term-log"></div>
+      <div id="term-input-row">
+        <span class="prompt">&#9656;</span>
+        <input id="term-input" autocomplete="off" spellcheck="false" aria-label="console input" placeholder="type a command..." />
+      </div>
+    </section>
+    <section id="chartpanel" class="panel">
+      <div class="panel-title" id="chart-title">SIGNAL — BEAM INTENSITY AT OBSERVER</div>
+      <canvas id="chart"></canvas>
+    </section>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
