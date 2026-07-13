@@ -3,39 +3,144 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MANAS — Cosmic Signal Console</title>
+  <title>MANAS — Universal Simulation Engine</title>
   <link rel="stylesheet" href="/src/styles.css" />
-  <link rel="stylesheet" href="/src/m0-mockups.css" id="m0-css" disabled />
+  <link rel="stylesheet" href="/src/ui/tokens.css" />
+  <link rel="stylesheet" href="/src/ui/layout.css" />
 </head>
 <body>
   <canvas id="scene"></canvas>
   <div id="ui">
-    <header id="masthead">
-      <h1>MANAS</h1>
-      <span>UNIVERSAL SIMULATION ENGINE</span>
-    </header>
-    <section id="telemetry" class="panel">
-      <div class="panel-title">TELEMETRY</div>
-      <div id="telemetry-body"><div class="dim">No module loaded.<br/>Type <b>load pulsar</b> in the console.</div></div>
-      <div id="provenance"></div>
+    
+    <!-- Focus Mode Edge Tabs -->
+    <div id="edge-tabs">
+      <div class="edge-tab" id="tab-module-library" data-target="module-library">Modules</div>
+      <div class="edge-tab" id="tab-console" data-target="console">Console</div>
+      <div class="edge-tab" id="tab-chart-panel" data-target="chart-panel">Signal</div>
+      <div class="edge-tab" id="tab-instrument-panel" data-target="instrument-panel">Instrument</div>
+    </div>
+
+    <!-- Module Library -->
+    <section id="module-library" class="panel">
+      <div class="wordmark">MANAS <span class="panel-title" style="margin-left:8px; color:var(--text-dim)">ECLIPSING BINARY OBSERVATORY</span></div>
+      <div class="panel-title" style="margin-top:24px;">MODULE LIBRARY</div>
+      <div class="lib-item disabled">BLACK HOLE LAB</div>
+      <div class="lib-item disabled">PULSAR SIGNAL LAB</div>
+      <div class="lib-item active">&#9656; ECLIPSING BINARY OBSERVATORY</div>
+      <div class="lib-item disabled" style="margin-top:12px;">EXOPLANET TRANSIT LAB — OPTIONAL / NOT INSTALLED</div>
     </section>
-    <section id="terminal" class="panel">
-      <div class="panel-title">CONSOLE</div>
-      <div id="term-log"></div>
-      <div id="term-input-row">
-        <span class="prompt">&#9656;</span>
-        <input id="term-input" autocomplete="off" spellcheck="false" aria-label="console input" placeholder="type a command..." />
+
+    <!-- Console -->
+    <section id="console" class="panel liquid-glass">
+      <div class="panel-title" style="font-size:10px; color:var(--text-dim); text-transform:uppercase; margin-bottom:12px; letter-spacing:0.1em;">CONSOLE</div>
+      <div class="console-log" id="term-log">
+        <div class="console-line"><span class="console-cmd">> load binary</span><br>ECLIPSING BINARY OBSERVATORY loaded.</div>
+        <div class="console-line"><span class="console-cmd">> preset algol</span><br>ALGOL applied — eclipse geometry active.</div>
+      </div>
+      <div class="console-input-row">
+        <span class="console-prompt">&#9656;</span>
+        <input id="term-input" class="console-input" autocomplete="off" spellcheck="false" aria-label="console input" placeholder="type a command..." />
       </div>
     </section>
-    <section id="chartpanel" class="panel">
-      <div class="panel-title" id="chart-title">SIGNAL — BEAM INTENSITY AT OBSERVER</div>
-      <canvas id="chart"></canvas>
+
+    <!-- Chart -->
+    <section id="chart-panel" class="panel liquid-glass">
+      <div class="chart-title" id="chart-title">NORMALIZED FLUX F(T)</div>
+      <div class="chart-canvas">
+        <svg class="chart-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <!-- Grid -->
+          <line x1="25" y1="0" x2="25" y2="100" class="chart-grid" />
+          <line x1="50" y1="0" x2="50" y2="100" class="chart-grid" />
+          <line x1="75" y1="0" x2="75" y2="100" class="chart-grid" />
+          <line x1="0" y1="50" x2="100" y2="50" class="chart-grid" />
+          <!-- Transmission Area -->
+          <path d="M0,50 L20,50 C30,50 35,80 40,80 C45,80 50,50 60,50 L100,50 L100,100 L0,100 Z" class="chart-transmission" />
+          <!-- Signal Filament -->
+          <path d="M0,50 L20,50 C30,50 35,80 40,80 C45,80 50,50 60,50 L100,50" class="chart-filament" />
+          <!-- Marker -->
+          <line x1="38" y1="0" x2="38" y2="100" class="chart-marker" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Instrument Panel -->
+    <section id="instrument-panel" class="panel liquid-glass">
+      <div class="panel-section">
+        <div class="section-title">MODULE</div>
+        <div class="telemetry-row">
+          <span class="telemetry-label">STATUS</span>
+          <span class="telemetry-alert">&#9679; RUNNING</span>
+        </div>
+        <div class="preset-group" style="margin-top:12px;">
+          <button class="glass-btn active">ALGOL</button>
+          <button class="glass-btn">TWINS</button>
+          <button class="glass-btn">GRAZING</button>
+          <button class="glass-btn">FACE-ON</button>
+        </div>
+      </div>
+      
+      <div class="panel-section">
+        <div class="section-title">PARAMETERS</div>
+        <div class="param-row"><span class="param-label">Mass 1</span><div class="slider-track"><div class="slider-thumb" style="left:30%"></div></div><span class="param-val">3.70</span><span class="param-unit">M☉</span></div>
+        <div class="param-row"><span class="param-label">Mass 2</span><div class="slider-track"><div class="slider-thumb" style="left:10%"></div></div><span class="param-val">0.80</span><span class="param-unit">M☉</span></div>
+        <div class="param-row"><span class="param-label">Radius 1</span><div class="slider-track"><div class="slider-thumb" style="left:40%"></div></div><span class="param-val">2.90</span><span class="param-unit">R☉</span></div>
+        <div class="param-row"><span class="param-label">Radius 2</span><div class="slider-track"><div class="slider-thumb" style="left:50%"></div></div><span class="param-val">3.50</span><span class="param-unit">R☉</span></div>
+        <div class="param-row"><span class="param-label">Temp 1</span><div class="slider-track"><div class="slider-thumb" style="left:80%"></div></div><span class="param-val">12000</span><span class="param-unit">K</span></div>
+        <div class="param-row"><span class="param-label">Temp 2</span><div class="slider-track"><div class="slider-thumb" style="left:20%"></div></div><span class="param-val">4500</span><span class="param-unit">K</span></div>
+        <div class="param-row"><span class="param-label">Separation</span><div class="slider-track"><div class="slider-thumb" style="left:30%"></div></div><span class="param-val">14.0</span><span class="param-unit">R☉</span></div>
+        <div class="param-row"><span class="param-label">Inclination</span><div class="slider-track"><div class="slider-thumb" style="left:90%"></div></div><span class="param-val">82.0</span><span class="param-unit">°</span></div>
+      </div>
+      
+      <div class="panel-section">
+        <div class="section-title">TELEMETRY</div>
+        <div class="telemetry-row"><span class="telemetry-label">PERIOD</span><span class="telemetry-val">2.87 d</span></div>
+        <div class="telemetry-row"><span class="telemetry-label">ORBITAL V1</span><span class="telemetry-val">44 km/s</span></div>
+        <div class="telemetry-row"><span class="telemetry-label">ORBITAL V2</span><span class="telemetry-val">205 km/s</span></div>
+        <div class="telemetry-row"><span class="telemetry-label">MIN SEP (Δmin)</span><span class="telemetry-val">1.94 R☉</span></div>
+        <div class="telemetry-row"><span class="telemetry-label">CONTACT (R1+R2)</span><span class="telemetry-val">6.40 R☉</span></div>
+        <div class="telemetry-row"><span class="telemetry-label">ECLIPSE STATUS</span><span class="telemetry-alert">&#9679; PRIMARY</span></div>
+        <div class="telemetry-row"><span class="telemetry-label">NORM FLUX (F)</span><span class="telemetry-val">0.681</span></div>
+        <div class="telemetry-row"><span class="telemetry-label">L1 / L2 RATIO</span><span class="telemetry-val">34.2</span></div>
+      </div>
+      
+      <div class="provenance">
+        <span class="prov-tag">COMPUTED:</span> Kepler orbit · projected overlap · normalized flux<br>
+        <span class="prov-tag">ILLUSTRATIVE:</span> stellar granulation · corona · display scale
+      </div>
+    </section>
+
+    <!-- Global Controls -->
+    <section id="global-controls" class="panel liquid-glass">
+      <div class="control-group">
+        <button class="glass-btn">PAUSE</button>
+        <button class="glass-btn active">RUN</button>
+      </div>
+      <div class="divider"></div>
+      <div class="control-group">
+        <span style="font-size:11px; color:var(--text-dim); margin:0 4px;">1.0x</span>
+        <button class="glass-btn" style="padding:4px 8px;">+</button>
+        <button class="glass-btn" style="padding:4px 8px;">-</button>
+      </div>
+      <div class="divider"></div>
+      <div class="control-group">
+        <span style="font-size:11px; color:var(--text-dim); margin:0 4px;">EV 0.0</span>
+      </div>
+      <div class="divider" style="margin-left: 12px; margin-right: 12px;"></div>
+      <div class="control-group">
+        <button class="glass-btn" id="btn-focus">Focus Canvas</button>
+        <button class="glass-btn" id="btn-fullscreen">Fullscreen</button>
+      </div>
     </section>
   </div>
+  
   <script type="module" src="/src/main.js"></script>
   <script type="module">
-    import { initM0Switcher } from '/src/m0-mockups.js';
-    initM0Switcher();
+    import { initGlassTracking } from '/src/ui/glass.js';
+    import { initWorkspace } from '/src/core/workspace.js';
+    import { initTerminal } from '/src/core/terminal.js';
+    initGlassTracking();
+    initWorkspace();
+    initTerminal();
   </script>
 </body>
 </html>
