@@ -86,14 +86,6 @@ export function createBinaryScene(stage) {
   const star2 = new THREE.Mesh(geo, mat2);
   group.add(star1, star2);
   
-  const crossGeo = new THREE.BufferGeometry();
-  crossGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array([
-    -1,0,0, 1,0,0, 0,0,-1, 0,0,1
-  ]), 3));
-  const crossMat = new THREE.LineBasicMaterial({ color: 0xffffff, opacity: 0.15, transparent: true });
-  const cross = new THREE.LineSegments(crossGeo, crossMat);
-  group.add(cross);
-  
   stage.scene.add(group);
   
   let currentInc = -1;
@@ -105,8 +97,6 @@ export function createBinaryScene(stage) {
       geo.dispose();
       mat1.dispose();
       mat2.dispose();
-      crossGeo.dispose();
-      crossMat.dispose();
     },
     update: (phys, params) => {
       // Position stars

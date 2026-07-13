@@ -5,6 +5,7 @@ import { createPulsarModule } from './sim/pulsar/index.js';
 import { createBlackHoleModule } from './sim/blackhole/index.js';
 import { createBinaryModule } from './sim/binary/index.js';
 import { initAudio, resumeAudio, stopAllAudio } from './audio.js';
+import { initGlassTracking } from './ui/glass.js';
 
 const stage = createStage(document.getElementById('scene'));
 const chart = new StripChart();
@@ -43,12 +44,28 @@ const engine = {
     if (this.module && this.module.onReset) this.module.onReset();
   },
   load(factory, bootLines) {
-    if (this.module) this.module.dispose();
-    this.module = null;
-    this.reset();
-    this.module = factory({ stage, chart, terminal, engine: this });
-    for (const [line, cls] of bootLines) terminal.print(line, cls);
-    bindUI(this.module);
+    try {
+      if (this.module) this.module.dispose();
+      this.module = null;
+      this.reset();
+      this.module = factory({ stage, chart, terminal, engine: this });
+      for (const [line, cls] of bootLines) terminal.print(line, cls);
+      updateSlidersFromModule(this.module);
+      
+      // Update library UI active state
+      document.querySelectorAll('.lib-item').forEach(item => item.classList.remove('active'));
+      const activeId = this.module.name === 'PULSAR SIGNAL LAB' ? 'lib-pulsar' : 
+                       this.module.name === 'BLACK HOLE LAB' ? 'lib-blackhole' : 'lib-binary';
+      const activeEl = document.getElementById(activeId);
+      if (activeEl) {
+        document.querySelectorAll('.lib-item').forEach(item => item.innerHTML = item.innerHTML.replace('▸ ', ''));
+        activeEl.classList.add('active');
+        activeEl.innerHTML = '&#9656; ' + activeEl.innerHTML;
+      }
+    } catch (e) {
+      terminal.print('Engine Error: ' + e.message, 't-err');
+      console.error(e);
+    }
   },
 };
 
@@ -149,37 +166,44 @@ terminal.registerPattern(/^preset\s+([a-z0-9_-]+)$/i, (m) => {
 }, ['preset <name>', 'load a preset']);
 
 // --- UI Binding ---
-function bindUI(module) {
+function bindUI() {
   document.getElementById('btn-sim-run').onclick = () => engine.run();
   document.getElementById('btn-sim-pause').onclick = () => engine.pause();
   
   document.querySelectorAll('.preset-group .glass-btn').forEach(btn => {
     btn.onclick = () => {
+      if (!engine.module) return;
       const p = btn.textContent.toLowerCase();
-      const actualPreset = Object.keys(module.presets || {}).find(k => k.replace('-','') === p);
+      const actualPreset = Object.keys(engine.module.presets || {}).find(k => k === p);
       if (actualPreset) {
         terminal.exec(`preset ${actualPreset}`);
       }
     };
   });
   
+  document.getElementById('lib-blackhole').onclick = () => terminal.exec('load blackhole');
+  document.getElementById('lib-pulsar').onclick = () => terminal.exec('load pulsar');
+  document.getElementById('lib-binary').onclick = () => terminal.exec('load binary');
+  
   const rows = document.querySelectorAll('.param-row');
   rows.forEach(row => {
     const param = row.getAttribute('data-param');
     const track = document.getElementById(`track-${param}`);
     const thumb = document.getElementById(`thumb-${param}`);
-    if (!track || !thumb || !module.params || !(param in module.params)) return;
+    if (!track || !thumb) return;
     
     let isDragging = false;
-    const range = module.ranges && module.ranges[param] ? module.ranges[param] : [0, 100];
     
     function updateFromMouse(e) {
+      if (!engine.module || !engine.module.params || !(param in engine.module.params)) return;
+      const range = engine.module.ranges && engine.module.ranges[param] ? engine.module.ranges[param] : [0, 100];
+      
       const rect = track.getBoundingClientRect();
       let pct = (e.clientX - rect.left) / rect.width;
       pct = Math.max(0, Math.min(1, pct));
       let val = range[0] + pct * (range[1] - range[0]);
       
-      const err = module.setParam(param, val);
+      const err = engine.module.setParam(param, val);
       if (!err) {
         thumb.style.left = `${pct * 100}%`;
         document.getElementById(`val-${param}`).textContent = val.toFixed(1);
@@ -190,9 +214,9 @@ function bindUI(module) {
     window.addEventListener('mousemove', (e) => { if (isDragging) updateFromMouse(e); });
     window.addEventListener('mouseup', () => { isDragging = false; });
   });
-  
-  updateSlidersFromModule(module);
 }
+bindUI();
+initGlassTracking();
 
 function updateSlidersFromModule(module) {
   if (!module || !module.params) return;

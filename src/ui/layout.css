@@ -47,11 +47,6 @@
   left: 24px;
   width: 280px;
   padding: 20px;
-  background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  box-shadow: none;
-  border: none;
 }
 
 #module-library .panel-title {

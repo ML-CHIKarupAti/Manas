@@ -121,7 +121,10 @@ void main() {
 
 export function createPulsarScene(stage) {
   stage.stars.visible = true;
-  stage.setCameraView([4.6, 2.4, 8.2], [0, 0.3, 0]);
+  stage.setCameraView([4.6, 2.4, 8.2], [0, 0.3, 0], {
+    minPolar: 0,
+    maxPolar: Math.PI
+  });
 
   const root = new THREE.Group();
   stage.scene.add(root);
@@ -176,7 +179,7 @@ export function createPulsarScene(stage) {
   }
 
   function beamCone(color) {
-    const geo = new THREE.ConeGeometry(1, BEAM_LEN, 48, 1, true);
+    const geo = new THREE.CylinderGeometry(0.01, 1, BEAM_LEN, 128, 1, true);
     geo.rotateX(Math.PI);
     geo.translate(0, BEAM_LEN / 2, 0);
     return new THREE.Mesh(geo, beamMaterial(color));
@@ -198,19 +201,9 @@ export function createPulsarScene(stage) {
 
   const obsLine = new THREE.Line(
     new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0, 0)]),
-    new THREE.LineDashedMaterial({ color: 0x7fd4ff, transparent: true, opacity: 0.35, dashSize: 0.25, gapSize: 0.18 }),
+    new THREE.LineDashedMaterial({ color: 0x7fd4ff, transparent: true, opacity: 0.15, dashSize: 0.25, gapSize: 0.18 }),
   );
   obsGroup.add(obsLine);
-
-  const reticle = new THREE.Sprite(new THREE.SpriteMaterial({
-    map: glowTexture(1), color: 0x7fd4ff, transparent: true, opacity: 0.3,
-    blending: THREE.AdditiveBlending, depthWrite: false,
-  }));
-  reticle.scale.set(0.9, 0.9, 1);
-  obsGroup.add(reticle);
-
-  const obsLabel = labelSprite('observer', '#7fa3c4', 24);
-  obsGroup.add(obsLabel);
 
   // Track alpha state to align magnetic axis in update
   let currentAlpha = 45;
@@ -228,8 +221,6 @@ export function createPulsarScene(stage) {
     const end = dir.clone().multiplyScalar(7.4);
     obsLine.geometry.setFromPoints([start, end]);
     obsLine.computeLineDistances();
-    reticle.position.copy(end);
-    obsLabel.position.copy(dir.clone().multiplyScalar(8.15));
   }
 
   // --- per-frame update, fully driven by the physics sample -----------------
@@ -250,11 +241,6 @@ export function createPulsarScene(stage) {
       cone.material.uniforms.uTime.value = clock;
       cone.material.uniforms.uIntensity.value = s.intensity;
     }
-    // Reticle answers the computed signal: brightness tracks intensity.
-    reticle.material.opacity = 0.22 + 0.78 * s.intensity;
-    reticle.material.color.setHex(s.detected ? 0xffd27f : 0x7fd4ff);
-    const k = s.detected ? 1.4 : 0.9;
-    reticle.scale.set(k * (0.7 + 0.9 * s.intensity), k * (0.7 + 0.9 * s.intensity), 1);
   }
 
   function dispose() {
@@ -262,8 +248,15 @@ export function createPulsarScene(stage) {
     root.traverse((obj) => {
       if (obj.geometry) obj.geometry.dispose();
       if (obj.material) {
-        if (obj.material.map) obj.material.map.dispose();
-        obj.material.dispose();
+        if (Array.isArray(obj.material)) {
+          obj.material.forEach(m => {
+            if (m.map) m.map.dispose();
+            m.dispose();
+          });
+        } else {
+          if (obj.material.map) obj.material.map.dispose();
+          obj.material.dispose();
+        }
       }
     });
   }

@@ -18,7 +18,7 @@ export function createPulsarModule({ stage, chart, terminal, engine }) {
 
   function applyState() {
     scene.applyParams(state);
-    chart.setWindow(chartWindowFor(state.P));
+    chart.timeWindow = chartWindowFor(state.P);
   }
 
   function describeGeometry() {
@@ -88,7 +88,7 @@ export function createPulsarModule({ stage, chart, terminal, engine }) {
       const s = sample(state, simTime);
       scene.update(s, running ? dt : 0);
       playPulsarPulse(s.intensity, running);
-      if (running) chart.push(simTime, s.intensity, s.detected);
+      if (running) chart.pushPoint(simTime, s.intensity, s.detected, state.P);
 
       hudClock += dt;
       if (hudClock >= 0.08) {

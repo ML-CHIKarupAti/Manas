@@ -22,11 +22,13 @@ export function setTelemetryIdle(text) {
 }
 
 export function setProvenance(text) {
-  prov().textContent = text;
+  const p = prov();
+  if (p) p.textContent = text;
 }
 
 export function setChartTitle(text) {
-  document.getElementById('chart-title').textContent = text;
+  const el = document.getElementById('chart-title');
+  if (el) el.textContent = text;
 }
 
 function esc(s) {
