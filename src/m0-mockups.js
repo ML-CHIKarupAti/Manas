@@ -104,7 +104,38 @@ const MOCKUP_HTML = `
 export function initM0Switcher() {
   const switcher = document.createElement('div');
   switcher.id = 'm0-switcher';
+  switcher.style.cssText = `
+    position: fixed;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    gap: 8px;
+    background: #000;
+    padding: 8px;
+    border: 1px solid #333;
+    border-radius: 8px;
+    font-family: sans-serif;
+    font-size: 12px;
+    pointer-events: auto;
+  `;
+  
   switcher.innerHTML = `
+    <style>
+      #m0-switcher button {
+        background: #222;
+        color: #fff;
+        border: 1px solid #555;
+        padding: 4px 8px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      #m0-switcher button.active {
+        background: #007aff;
+        border-color: #007aff;
+      }
+    </style>
     <button id="m0-btn-live" class="active">Live App</button>
     <button id="m0-btn-a">Mockup A (Instrument)</button>
     <button id="m0-btn-b">Mockup B (Observatory)</button>
