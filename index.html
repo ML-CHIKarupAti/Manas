@@ -69,38 +69,38 @@
         <div class="section-title">MODULE</div>
         <div class="telemetry-row">
           <span class="telemetry-label">STATUS</span>
-          <span class="telemetry-alert">&#9679; RUNNING</span>
+          <span class="telemetry-alert" id="tel-mod-status">&#9679; RUNNING</span>
         </div>
         <div class="preset-group" style="margin-top:12px;">
-          <button class="glass-btn active">ALGOL</button>
-          <button class="glass-btn">TWINS</button>
-          <button class="glass-btn">GRAZING</button>
-          <button class="glass-btn">FACE-ON</button>
+          <button class="glass-btn active" id="btn-preset-algol">ALGOL</button>
+          <button class="glass-btn" id="btn-preset-twins">TWINS</button>
+          <button class="glass-btn" id="btn-preset-grazing">GRAZING</button>
+          <button class="glass-btn" id="btn-preset-face-on">FACE-ON</button>
         </div>
       </div>
       
       <div class="panel-section">
         <div class="section-title">PARAMETERS</div>
-        <div class="param-row"><span class="param-label">Mass 1</span><div class="slider-track"><div class="slider-thumb" style="left:30%"></div></div><span class="param-val">3.70</span><span class="param-unit">M☉</span></div>
-        <div class="param-row"><span class="param-label">Mass 2</span><div class="slider-track"><div class="slider-thumb" style="left:10%"></div></div><span class="param-val">0.80</span><span class="param-unit">M☉</span></div>
-        <div class="param-row"><span class="param-label">Radius 1</span><div class="slider-track"><div class="slider-thumb" style="left:40%"></div></div><span class="param-val">2.90</span><span class="param-unit">R☉</span></div>
-        <div class="param-row"><span class="param-label">Radius 2</span><div class="slider-track"><div class="slider-thumb" style="left:50%"></div></div><span class="param-val">3.50</span><span class="param-unit">R☉</span></div>
-        <div class="param-row"><span class="param-label">Temp 1</span><div class="slider-track"><div class="slider-thumb" style="left:80%"></div></div><span class="param-val">12000</span><span class="param-unit">K</span></div>
-        <div class="param-row"><span class="param-label">Temp 2</span><div class="slider-track"><div class="slider-thumb" style="left:20%"></div></div><span class="param-val">4500</span><span class="param-unit">K</span></div>
-        <div class="param-row"><span class="param-label">Separation</span><div class="slider-track"><div class="slider-thumb" style="left:30%"></div></div><span class="param-val">14.0</span><span class="param-unit">R☉</span></div>
-        <div class="param-row"><span class="param-label">Inclination</span><div class="slider-track"><div class="slider-thumb" style="left:90%"></div></div><span class="param-val">82.0</span><span class="param-unit">°</span></div>
+        <div class="param-row" data-param="m1"><span class="param-label">Mass 1</span><div class="slider-track" id="track-m1"><div class="slider-thumb" id="thumb-m1"></div></div><span class="param-val" id="val-m1">-</span><span class="param-unit">M☉</span></div>
+        <div class="param-row" data-param="m2"><span class="param-label">Mass 2</span><div class="slider-track" id="track-m2"><div class="slider-thumb" id="thumb-m2"></div></div><span class="param-val" id="val-m2">-</span><span class="param-unit">M☉</span></div>
+        <div class="param-row" data-param="R1"><span class="param-label">Radius 1</span><div class="slider-track" id="track-R1"><div class="slider-thumb" id="thumb-R1"></div></div><span class="param-val" id="val-R1">-</span><span class="param-unit">R☉</span></div>
+        <div class="param-row" data-param="R2"><span class="param-label">Radius 2</span><div class="slider-track" id="track-R2"><div class="slider-thumb" id="thumb-R2"></div></div><span class="param-val" id="val-R2">-</span><span class="param-unit">R☉</span></div>
+        <div class="param-row" data-param="T1"><span class="param-label">Temp 1</span><div class="slider-track" id="track-T1"><div class="slider-thumb" id="thumb-T1"></div></div><span class="param-val" id="val-T1">-</span><span class="param-unit">K</span></div>
+        <div class="param-row" data-param="T2"><span class="param-label">Temp 2</span><div class="slider-track" id="track-T2"><div class="slider-thumb" id="thumb-T2"></div></div><span class="param-val" id="val-T2">-</span><span class="param-unit">K</span></div>
+        <div class="param-row" data-param="a"><span class="param-label">Separation</span><div class="slider-track" id="track-a"><div class="slider-thumb" id="thumb-a"></div></div><span class="param-val" id="val-a">-</span><span class="param-unit">R☉</span></div>
+        <div class="param-row" data-param="inc"><span class="param-label">Inclination</span><div class="slider-track" id="track-inc"><div class="slider-thumb" id="thumb-inc"></div></div><span class="param-val" id="val-inc">-</span><span class="param-unit">°</span></div>
       </div>
       
       <div class="panel-section">
         <div class="section-title">TELEMETRY</div>
-        <div class="telemetry-row"><span class="telemetry-label">PERIOD</span><span class="telemetry-val">2.87 d</span></div>
-        <div class="telemetry-row"><span class="telemetry-label">ORBITAL V1</span><span class="telemetry-val">44 km/s</span></div>
-        <div class="telemetry-row"><span class="telemetry-label">ORBITAL V2</span><span class="telemetry-val">205 km/s</span></div>
-        <div class="telemetry-row"><span class="telemetry-label">MIN SEP (Δmin)</span><span class="telemetry-val">1.94 R☉</span></div>
-        <div class="telemetry-row"><span class="telemetry-label">CONTACT (R1+R2)</span><span class="telemetry-val">6.40 R☉</span></div>
-        <div class="telemetry-row"><span class="telemetry-label">ECLIPSE STATUS</span><span class="telemetry-alert">&#9679; PRIMARY</span></div>
-        <div class="telemetry-row"><span class="telemetry-label">NORM FLUX (F)</span><span class="telemetry-val">0.681</span></div>
-        <div class="telemetry-row"><span class="telemetry-label">L1 / L2 RATIO</span><span class="telemetry-val">34.2</span></div>
+        <div class="telemetry-row"><span class="telemetry-label">PERIOD</span><span class="telemetry-val" id="tel-PERIOD">-</span></div>
+        <div class="telemetry-row"><span class="telemetry-label">ORBITAL V1</span><span class="telemetry-val" id="tel-ORBITAL V1">-</span></div>
+        <div class="telemetry-row"><span class="telemetry-label">ORBITAL V2</span><span class="telemetry-val" id="tel-ORBITAL V2">-</span></div>
+        <div class="telemetry-row"><span class="telemetry-label">MIN SEP (Δmin)</span><span class="telemetry-val" id="tel-MIN SEP (Δmin)">-</span></div>
+        <div class="telemetry-row"><span class="telemetry-label">CONTACT (R1+R2)</span><span class="telemetry-val" id="tel-CONTACT (R1+R2)">-</span></div>
+        <div class="telemetry-row"><span class="telemetry-label">ECLIPSE STATUS</span><span class="telemetry-alert" id="tel-ECLIPSE STATUS">-</span></div>
+        <div class="telemetry-row"><span class="telemetry-label">NORM FLUX (F)</span><span class="telemetry-val" id="tel-NORM FLUX (F)">-</span></div>
+        <div class="telemetry-row"><span class="telemetry-label">L1 / L2 RATIO</span><span class="telemetry-val" id="tel-L1 / L2 RATIO">-</span></div>
       </div>
       
       <div class="provenance">
@@ -112,8 +112,8 @@
     <!-- Global Controls -->
     <section id="global-controls" class="panel liquid-glass">
       <div class="control-group">
-        <button class="glass-btn">PAUSE</button>
-        <button class="glass-btn active">RUN</button>
+        <button class="glass-btn" id="btn-sim-pause">PAUSE</button>
+        <button class="glass-btn active" id="btn-sim-run">RUN</button>
       </div>
       <div class="divider"></div>
       <div class="control-group">
@@ -137,10 +137,8 @@
   <script type="module">
     import { initGlassTracking } from '/src/ui/glass.js';
     import { initWorkspace } from '/src/core/workspace.js';
-    import { initTerminal } from '/src/core/terminal.js';
     initGlassTracking();
     initWorkspace();
-    initTerminal();
   </script>
 </body>
 </html>
