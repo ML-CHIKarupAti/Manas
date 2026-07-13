@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MANAS — Cosmic Signal Console</title>
   <link rel="stylesheet" href="/src/styles.css" />
+  <link rel="stylesheet" href="/src/m0-mockups.css" id="m0-css" disabled />
 </head>
 <body>
   <canvas id="scene"></canvas>
@@ -32,5 +33,9 @@
     </section>
   </div>
   <script type="module" src="/src/main.js"></script>
+  <script type="module">
+    import { initM0Switcher } from '/src/m0-mockups.js';
+    initM0Switcher();
+  </script>
 </body>
 </html>
